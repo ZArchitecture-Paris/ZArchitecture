@@ -888,7 +888,7 @@ function renderProjects(cat) {
   main.innerHTML = `
     <section class="phead">
       <h1>Projets</h1>
-      <p class="lede-s">Projets conçus ou développés par Wang&nbsp;Zhong&nbsp;WANG et Lucas DEVIENNE, en nom propre ou au sein des agences où ils ont exercé. L’agence mandataire et le rôle de chacun sont indiqués sur chaque fiche.</p>
+      <p class="lede-s">Projets conçus ou développés par Wang&nbsp;Zhong&nbsp;WANG, en nom propre ou au sein des agences où il a exercé. L’agence mandataire et le rôle qu’il y a tenu sont indiqués sur chaque fiche.</p>
       <nav class="cats" aria-label="Catégories de projets">${Object.entries(CATS).map(([k, label]) => `<a href="${k === "tout" ? "#/projets" : "#/projets/" + k}"${k === CAT ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</nav>
     </section>
     <div class="toolbar">
@@ -1451,7 +1451,7 @@ function renderLegal(anchor) {
       <section class="blk" id="credits" aria-labelledby="h-cred">
         <h2 id="h-cred">Propriété intellectuelle et crédits</h2>
         <div class="c">
-          <p>Les projets présentés ont été conçus ou développés par Wang&nbsp;Zhong&nbsp;WANG et Lucas DEVIENNE, en nom propre ou au sein des agences mentionnées sur chaque fiche, qui en restent les auteurs et les détentrices des droits. Images et documents graphiques&nbsp;: Covid Museum, Le Village caché, Amerspoort et Sol de Mayo&nbsp;! © Wang&nbsp;Zhong&nbsp;WANG&nbsp;; autres projets © ZArchitecture.</p>
+          <p>Les projets présentés ont été conçus ou développés par Wang&nbsp;Zhong&nbsp;WANG, en nom propre ou au sein des agences mentionnées sur chaque fiche, qui en restent les auteurs et les détentrices des droits. Images et documents graphiques&nbsp;: Covid Museum, Le Village caché, Amerspoort et Sol de Mayo&nbsp;! © Wang&nbsp;Zhong&nbsp;WANG&nbsp;; autres projets © ZArchitecture.</p>
           <p>Toute reproduction des textes, images et documents de ce site sans autorisation préalable est interdite.</p>
           <p>Typographie&nbsp;: Urbanist, Corey Hu (SIL Open Font License).</p>
         </div>
