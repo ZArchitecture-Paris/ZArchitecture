@@ -424,7 +424,6 @@ body.route-home .site-footer{margin-top:clamp(96px,12vw,180px)}
       <li><a href="#/agence" data-nav="agence">L’agence</a></li>
       <li><a href="#/equipe" data-nav="equipe">Équipe</a></li>
       <li><a href="#/contact" data-nav="contact">Contact</a></li>
-      <li><a href="#/nous-rejoindre" data-nav="nous-rejoindre">Nous rejoindre</a></li>
     </ul>
   </nav>
 </header>
@@ -445,7 +444,6 @@ body.route-home .site-footer{margin-top:clamp(96px,12vw,180px)}
     <a href="#/agence">L’agence</a>
     <a href="#/equipe">Équipe</a>
     <a href="#/contact">Contact</a>
-    <a href="#/nous-rejoindre">Nous rejoindre</a>
   </nav>
   <div class="f-col">
     <a href="#/mentions-legales">Mentions légales</a>
@@ -562,7 +560,7 @@ const routes = [
   [/^\/equipe\/?$/, renderTeam],
   [/^\/(?:equipe\/)?wang-wang-zhong\/?$/, renderFounder],
   [/^\/contact\/?$/, renderContact],
-  [/^\/nous-rejoindre\/?$/, renderJoin],
+  [/^\/nous-rejoindre\/?$/, () => location.replace("#/contact")],
   [/^\/mentions-legales(?:\/(credits))?\/?$/, renderLegal]
 ];
 function currentPath() {
@@ -706,8 +704,7 @@ const HOME_MENU = [
   ["L’agence", "#/agence", [["Description", "#/agence/description"], ["Démarche", "#/agence/demarche"], ["Missions", "#/agence/missions"]]],
   ["Projets", "#/projets", [["Tout", "#/projets"], ["Réalisations", "#/projets/realisations"], ["Concours & Idées", "#/projets/concours-idees"]]],
   ["Équipe", "#/equipe", [["Wang Zhong WANG", "#/equipe/wang-wang-zhong"]]],
-  ["Contact", "#/contact", [[EMAIL, "mailto:" + EMAIL]]],
-  ["Nous rejoindre", "#/nous-rejoindre", [["Envoyer une candidature", "mailto:" + EMAIL + "?subject=Candidature%20spontan%C3%A9e"]]]
+  ["Contact", "#/contact", [[EMAIL, "mailto:" + EMAIL]]]
 ];
 const showHTML = (cls, label) => `
     <section class="${cls}" aria-roledescription="carrousel" aria-label="${esc(label)}">
@@ -1390,27 +1387,6 @@ function renderContact() {
         <dl class="fiche">
           <div><dt>Adresse</dt><dd>ZArchitecture<br>19 rue de la Tombe-Issoire<br>75014 Paris, France</dd></div>
           <div><dt>Plan</dt><dd><a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=19%20rue%20de%20la%20Tombe-Issoire%2075014%20Paris" target="_blank" rel="noopener">Voir sur le plan</a></dd></div>
-          <div><dt>Candidatures</dt><dd><a class="tl" href="#/nous-rejoindre">Nous rejoindre</a></dd></div>
-        </dl>
-      </aside>
-    </div>`;
-}
-
-/* Nous rejoindre ------------------------------------------------- */
-function renderJoin() {
-  document.title = "Nous rejoindre | ZArchitecture";
-  main.innerHTML = `
-    <section class="phead"><h1>Nous rejoindre</h1></section>
-    <div class="contact">
-      <div class="c-main prose">
-        <p class="lead">ZArchitecture est une agence jeune, qui se construit projet après projet. Nous lisons avec attention les candidatures d’architectes et d’étudiants en architecture qui souhaitent y prendre part.</p>
-        <p>Envoyez votre CV et une sélection de projets au format PDF, en précisant le poste ou la période de stage souhaités.</p>
-        <p><a class="tl" href="mailto:${EMAIL}?subject=Candidature%20spontan%C3%A9e">Envoyer une candidature</a></p>
-      </div>
-      <aside class="c-side" aria-label="Informations">
-        <dl class="fiche">
-          <div><dt>Adresse de candidature</dt><dd>${EMAIL}</dd></div>
-          <div><dt>Lieu de travail</dt><dd>Paris 14e</dd></div>
         </dl>
       </aside>
     </div>`;
