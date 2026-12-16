@@ -94,13 +94,16 @@ h1[tabindex="-1"]:focus,main:focus{outline:none}
 .lang a[aria-current="true"]{font-weight:700}
 .lang a[aria-current="true"]:hover{border-bottom-color:transparent}
 @media (max-width:880px){
-  :root{--hh:92px}
-  .site-header{flex-wrap:wrap;align-content:center;row-gap:12px}
+  :root{--hh:166px}
+  .site-header{flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:4px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
   .menu-btn{display:none}
   .lang{order:2;margin-left:auto}
   .site-nav{order:3;flex:0 0 100%;margin-left:0}
-  .site-nav>ul{justify-content:flex-end;gap:clamp(14px,4.6vw,26px)}
+  .site-nav>ul{flex-direction:column;align-items:flex-end;gap:2px}
+  .site-nav>ul>li>a{padding:4px 0 3px}
   .site-nav .sub{display:none}
+  .site-header.is-over .site-nav a,.site-header.is-over .lang a{text-shadow:0 0 10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35)}
+  .hero::before{height:260px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
 }
 
 main{display:block;min-height:70vh;padding-top:var(--hh)}
