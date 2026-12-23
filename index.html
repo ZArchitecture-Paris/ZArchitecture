@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZArchitecture | Agence d’architecture à Paris</title>
+<meta name="claude:search" content="Site vitrine d’une agence d’architecture à Paris. On y parcourt les projets (logements, équipements, bureaux) en images ou en liste avec filtres, des fiches détaillées avec visionneuse, puis les pages agence, équipe et contact. Design sobre noir et blanc, en français et en anglais.">
 <meta name="description" content="ZArchitecture, agence d’architecture généraliste et contemporaine fondée à Paris par Wang Zhong WANG, architecte HMONP. Équipements, logements, bureaux, architecture intérieure et urbanisme.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -88,22 +89,32 @@ h1[tabindex="-1"]:focus,main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.site-nav .sub{transition:none;transform:none}}
 .menu-btn{display:none;position:relative;z-index:2;font-size:var(--t-s);padding:10px 0}
 .site-nav{margin-left:auto}
+.nav-toggle{display:none;position:relative;z-index:2;width:44px;height:44px;margin-right:-10px;color:inherit}
+.nav-toggle i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .28s ease,top .28s ease,opacity .2s ease}
+.nav-toggle i:nth-child(1){top:15px}.nav-toggle i:nth-child(2){top:21.5px}.nav-toggle i:nth-child(3){top:28px}
+.nav-open .nav-toggle i:nth-child(1){top:21.5px;transform:rotate(45deg)}
+.nav-open .nav-toggle i:nth-child(2){opacity:0}
+.nav-open .nav-toggle i:nth-child(3){top:21.5px;transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.nav-toggle i{transition:none}}
 .lang{display:flex;align-items:center;gap:12px;margin-left:clamp(8px,1.4vw,22px);position:relative;z-index:2;font-size:var(--t-s);line-height:1}
 .lang a{display:inline-block;padding:6px 0 5px;font-weight:var(--w-texte);border-bottom:1px solid transparent}
 .lang a:hover{border-bottom-color:currentColor}
 .lang a[aria-current="true"]{font-weight:700}
 .lang a[aria-current="true"]:hover{border-bottom-color:transparent}
 @media (max-width:880px){
-  :root{--hh:166px}
-  .site-header{flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:4px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+  :root{--hh:64px}
+  .site-header{flex-wrap:nowrap;align-items:center;gap:12px}
+  .site-header.nav-open{background:var(--noir)}
   .menu-btn{display:none}
+  .nav-toggle{display:block}
   .lang{order:2;margin-left:auto}
-  .site-nav{order:3;flex:0 0 100%;margin-left:0}
+  .nav-toggle{order:3}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:6px var(--g) 22px;background:var(--noir);border-bottom:1px solid var(--trait)}
+  .site-header.nav-open .site-nav{display:block}
   .site-nav>ul{flex-direction:column;align-items:flex-end;gap:2px}
-  .site-nav>ul>li>a{padding:4px 0 3px}
+  .site-nav>ul>li>a{padding:10px 0 9px;font-size:var(--t-l)}
   .site-nav .sub{display:none}
-  .site-header.is-over .site-nav a,.site-header.is-over .lang a{text-shadow:0 0 10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35)}
-  .hero::before{height:260px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
+  .site-header.is-over .lang a,.site-header.is-over .brand{text-shadow:0 0 10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35)}
 }
 
 main{display:block;min-height:70vh;padding-top:var(--hh)}
@@ -421,13 +432,8 @@ body.route-home .site-footer{margin-top:clamp(96px,12vw,180px)}
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-ta="navMain">
     <ul>
-      <li class="has-sub">
+      <li>
         <a href="#/projets" data-nav="projets" data-t="projets">Projets</a>
-        <ul class="sub" aria-label="Catégories de projets" data-ta="cats">
-          <li><a href="#/projets" data-sub="tout" data-t="tout">Tout</a></li>
-          <li><a href="#/projets/realisations" data-sub="realisations" data-t="realisations">Réalisations</a></li>
-          <li><a href="#/projets/concours-idees" data-sub="concours-idees" data-t="concours">Concours &amp; Idées</a></li>
-        </ul>
       </li>
       <li><a href="#/agence" data-nav="agence" data-t="agence">L’agence</a></li>
       <li><a href="#/equipe" data-nav="equipe" data-t="equipe">Équipe</a></li>
@@ -438,6 +444,7 @@ body.route-home .site-footer{margin-top:clamp(96px,12vw,180px)}
     <a href="#/" data-lang="fr" lang="fr" hreflang="fr" title="Français">FR</a>
     <a href="#/en/" data-lang="en" lang="en" hreflang="en" title="English">ENG</a>
   </div>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i><i></i></button>
 </header>
 
 <main id="main" tabindex="-1"></main>
@@ -485,6 +492,19 @@ body.route-home .site-footer{margin-top:clamp(96px,12vw,180px)}
   </div>
 </div>
 
+<script>
+(() => {
+const h = document.getElementById("site-header"), b = document.getElementById("nav-toggle");
+if (!h || !b) return;
+const set = o => { h.classList.toggle("nav-open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); };
+b.addEventListener("click", e => { e.stopPropagation(); set(!h.classList.contains("nav-open")); });
+document.addEventListener("click", e => { if (h.classList.contains("nav-open") && (e.target.closest("#site-nav a") || !h.contains(e.target))) set(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+addEventListener("hashchange", () => set(false));
+const mq = matchMedia("(min-width:881px)");
+if (mq.addEventListener) mq.addEventListener("change", e => { if (e.matches) set(false); });
+})();
+</script>
 <script>
 (() => {
 "use strict";
@@ -780,10 +800,10 @@ function zoomable(stage, keyOf) {
 
 /* Accueil -------------------------------------------------------- */
 const HOME_MENU = () => [
-  [tr("L’agence", "Studio"), "#/agence", [["Description", "#/agence/description"], [tr("Démarche", "Approach"), "#/agence/demarche"], [tr("Missions", "Services"), "#/agence/missions"]]],
-  [tr("Projets", "Projects"), "#/projets", [[tr("Tout", "All"), "#/projets"], [tr("Réalisations", "Commissions"), "#/projets/realisations"], [tr("Concours & Idées", "Competitions & Ideas"), "#/projets/concours-idees"]]],
-  [tr("Équipe", "Team"), "#/equipe", [["Wang\u00a0Zhong WANG", "#/equipe/wang-wang-zhong"]]],
-  ["Contact", "#/contact", [[EMAIL, "mailto:" + EMAIL]]]
+  [tr("L’agence", "Studio"), "#/agence", []],
+  [tr("Projets", "Projects"), "#/projets", []],
+  [tr("Équipe", "Team"), "#/equipe", []],
+  ["Contact", "#/contact", []]
 ];
 const showHTML = (cls, label) => `
     <section class="${cls}" aria-roledescription="${tr("carrousel", "carousel")}" aria-label="${esc(label)}">
@@ -809,7 +829,7 @@ function renderHome() {
       <ul>${HOME_MENU().map(([label, href, sub]) => `
         <li class="hm-item">
           <a class="hm-link" href="${href}">${esc(label)}</a>
-          <div class="hm-sub"><div><ul>${sub.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div></div>
+          ${sub.length ? `<div class="hm-sub"><div><ul>${sub.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></div></div>` : ""}
         </li>`).join("")}
       </ul>
     </nav>
@@ -968,7 +988,6 @@ function renderProjects(cat) {
     <section class="phead">
       <h1>${tr("Projets", "Projects")}</h1>
       <p class="lede-s">${tr("Projets conçus ou développés par Wang&nbsp;Zhong&nbsp;WANG, en nom propre ou au sein des agences où il a exercé. L’agence mandataire et le rôle qu’il y a tenu sont indiqués sur chaque fiche.", "Projects designed or developed by Wang&nbsp;Zhong&nbsp;WANG, under his own name or within the firms where he has worked. The lead firm and his role are stated on each project page.")}</p>
-      <nav class="cats" aria-label="${tr("Catégories de projets", "Project categories")}">${Object.entries(CATS()).map(([k, label]) => `<a href="${k === "tout" ? "#/projets" : "#/projets/" + k}"${k === CAT ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("")}</nav>
     </section>
     <div class="toolbar">
       <div class="tb-l" role="group" aria-label="${tr("Affichage", "Display")}">
